@@ -73,7 +73,7 @@ jobs:
           cp artifacts/native.js ./native.js
           cp artifacts/native.d.ts ./native.d.ts
           npx napi create-npm-dirs
-          npx napi artifacts --dir artifacts
+          npx napi artifacts --output-dir artifacts
       - name: Publish platform packages and root package with OIDC provenance
         run: |
           for dir in npm/*; do
@@ -81,4 +81,5 @@ jobs:
               npm publish "$dir" --provenance --access public
             fi
           done
+          npx napi prepublish -t npm --skip-gh-release || true
           npm publish --provenance --access public
