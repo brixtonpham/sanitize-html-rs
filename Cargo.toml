@@ -1,0 +1,36 @@
+[package]
+name = "sanitize-html-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Fast, HTML5-spec-compliant Rust drop-in replacement for Node.js sanitize-html backed by ammonia, html5ever, and NAPI-RS"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/brixtonpham/sanitize-html-rs"
+keywords = ["html", "sanitize", "xss", "ammonia", "napi"]
+categories = ["web-programming", "parsing"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ammonia = "4"
+html5ever = "0.27"
+markup5ever_rcdom = "0.3"
+napi = { version = "3", optional = true, features = ["napi4"] }
+napi-derive = { version = "3", optional = true }
+regex = "1"
+url = "2"
+
+[build-dependencies]
+napi-build = { version = "2", optional = true }
+
+[features]
+default = ["napi-bindings"]
+napi-bindings = ["dep:napi", "dep:napi-derive", "dep:napi-build"]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = "symbols"
