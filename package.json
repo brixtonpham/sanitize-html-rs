@@ -50,7 +50,7 @@
   "scripts": {
     "build": "napi build --platform --release --js native.js --dts native.d.ts",
     "build:debug": "napi build --platform --js native.js --dts native.d.ts",
-    "test": "node --test tests",
+    "test": "node --test tests/parity.test.mjs tests/cve_2026.test.mjs tests/audit_regressions.test.mjs",
     "bench": "node demos/bench_sanitize.mjs"
   },
   "devDependencies": {
