@@ -58,9 +58,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-      - name: Ensure npm >= 11.5.1 for OIDC Trusted Publishing
-        run: npm install -g npm@latest && npm --version
+          node-version: "24"
+      - name: Verify npm >= 11.5.1 for OIDC Trusted Publishing
+        run: npm --version
       - uses: actions/download-artifact@v4
         with:
           pattern: bindings-*
@@ -75,13 +75,8 @@ jobs:
           npx napi artifacts --output-dir artifacts
           npx napi pre-publish -t npm --skip-optional-publish
           node -e 'const p = require("./package.json"); const deps = Object.keys(p.optionalDependencies || {}); if (deps.length < 5) { throw new Error("Missing optionalDependencies: " + deps.join(",")); } console.log("Verified optionalDependencies:", deps.join(", "));'
-      - name: Publish platform packages and root package with provenance
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish platform packages and root package via OIDC Trusted Publishing
         run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
-          fi
           for dir in npm/*; do
             if [ -f "$dir/package.json" ]; then
               (cd "$dir" && npm publish --provenance --access public)
